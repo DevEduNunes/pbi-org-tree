@@ -150,6 +150,8 @@ src/visual.ts      rendering (d3-hierarchy + SVG), search, interaction, selectio
 capabilities.json  fields and format-pane objects
 ```
 
+The project page at https://eduardonunes.dev/pbi-org-tree/ is the `docs/` folder served by an nginx container (`Dockerfile` + `nginx.conf`) on the author's VPS through Dokploy. After changing `docs/`, deploy manually: Dokploy → `pbi-org-tree` app → *General* → **Deploy**.
+
 ## 🗺️ Roadmap
 
 Ideas that would be welcome — open an issue or a pull request:

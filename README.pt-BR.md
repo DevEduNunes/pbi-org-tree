@@ -150,6 +150,8 @@ src/visual.ts      desenho (d3-hierarchy + SVG), busca, interação, seleção
 capabilities.json  campos e objetos do painel de formato
 ```
 
+A página do projeto em https://eduardonunes.dev/pbi-org-tree/ é a pasta `docs/` servida por um contêiner nginx (`Dockerfile` + `nginx.conf`) na VPS do autor, via Dokploy. Depois de alterar `docs/`, o deploy é manual: Dokploy → app `pbi-org-tree` → *General* → **Deploy**.
+
 ## 🗺️ Roadmap
 
 Ideias bem-vindas — abra uma issue ou um pull request:
