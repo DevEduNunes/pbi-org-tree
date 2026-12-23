@@ -127,5 +127,11 @@
       }
     }
   },
+  "tooltips": {
+    "supportedTypes": {
+      "default": true,
+      "canvas": true
+    }
+  },
   "privileges": [{ "name": "ExportContent", "essential": false }]
 }
