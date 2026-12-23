@@ -23,6 +23,10 @@ type SvgSelection<T extends SVGElement> = Selection<T, unknown, null, undefined>
 const MINUS = "−";
 const MAX_SEARCH_MATCHES = 100;
 const SEPARATORS: { [key in ExportSeparator]: string } = { semicolon: ";", comma: ",", tab: "\t" };
+const selectionId = this.host
+    .createSelectionIdBuilder()
+    .withTable(dataView.table, rowIndex)
+    .createSelectionId();
 
 interface TeamRow {
     node: OrgNode;
