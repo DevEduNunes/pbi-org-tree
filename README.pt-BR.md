@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="Org Tree — organograma gratuito e open source para Power BI" width="100%">
+  <picture><source media="(max-width: 600px)" srcset="docs/images/banner.narrow.svg"><img src="docs/images/banner.svg" alt="Org Tree — organograma gratuito e open source para Power BI" width="100%"></picture>
 </p>
 
 <p align="center">
