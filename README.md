@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.pt-BR.md">Português</a>
+  <a href="README.pt-BR.md"><img src="docs/images/lang/pt.svg" alt="Português" height="32"></a>
+  <a href="README.md"><img src="docs/images/lang/en-on.svg" alt="English" height="32"></a>
 </p>
 
 <p align="center">
