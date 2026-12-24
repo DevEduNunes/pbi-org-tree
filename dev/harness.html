@@ -66,8 +66,10 @@ const [header, ...body] = csv;
 const columns = header.map((name) => ({ displayName: name, roles: { [ROLES[name] || "details"]: true } }));
 const rows = body.map((r) => r.map((v, i) => (header[i] === "EmployeeId" || header[i] === "ManagerId" ? v : v)));
 
-function dataView(objects) {
-  return { metadata: { objects }, table: { columns, rows } };
+// `fields` limits the table to the named CSV headers, as if only those were dragged into the visual.
+function dataView(objects, fields) {
+  const keep = header.map((name, i) => i).filter((i) => !fields || fields.includes(header[i]));
+  return { metadata: { objects }, table: { columns: keep.map((i) => columns[i]), rows: rows.map((r) => keep.map((i) => r[i])) } };
 }
 
 // --- a tiny stand-in for the Power BI host -----------------------------------------------------------------
@@ -96,7 +98,7 @@ const host = {
 let visual;
 let container;
 
-function mount({ width = 1000, height = 600, objects = {} } = {}) {
+function mount({ width = 1000, height = 600, objects = {}, fields } = {}) {
   $("stage").replaceChildren();
   $("stage").style.width = width + "px";
   $("stage").style.height = height + "px";
@@ -105,7 +107,7 @@ function mount({ width = 1000, height = 600, objects = {} } = {}) {
   container = $("stage").querySelector(".org-tree");
   container.style.width = width + "px";
   container.style.height = height + "px";
-  visual.update({ viewport: { width, height }, dataViews: [dataView(objects)], type: 2 });
+  visual.update({ viewport: { width, height }, dataViews: [dataView(objects, fields)], type: 2 });
   return visual;
 }
 

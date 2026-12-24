@@ -139,7 +139,7 @@ npm start          # developer visual served to Power BI
 npm run package    # creates dist/*.pbiviz
 ```
 
-Want to try changes without Power BI *or* Node? Run `python dev/server.py` and open `http://localhost:8765/dev/harness.html`: it runs the real `src/visual.ts` in a browser tab with a stand-in Power BI host (TypeScript, Less and D3 load from a CDN). It renders `sample/sample-data.csv`, and *Save SVG* regenerates the pictures in `docs/images` — this is how they were made. `python dev/make_explainer.py` redraws the "What is an org chart?" pictures.
+Want to try changes without Power BI *or* Node? Run `python dev/server.py` and open `http://localhost:8765/dev/harness.html`: it runs the real `src/visual.ts` in a browser tab with a stand-in Power BI host (TypeScript, Less and D3 load from a CDN). It renders `sample/sample-data.csv`, and *Save SVG* regenerates the pictures in `docs/images` — this is how they were made. The how-to videos of the project page (`docs/videos`) are recorded from that same harness with `python dev/record_videos.py` (needs Playwright and ffmpeg; see the top of the file). `python dev/make_explainer.py` redraws the "What is an org chart?" pictures.
 
 Don't want to install Node? Every push runs the **Build visual** GitHub Action and uploads the `.pbiviz` as an artifact; pushing a tag like `v1.0.0` publishes it as a release.
 
