@@ -20,9 +20,9 @@ A **free and open-source vertical organization chart** for Power BI. Give it a s
 
 No license fees, no per-user pricing, no data leaving your report.
 
-**[Download](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Project page](https://eduardonunes.dev/pbi-org-tree/) · [Quick start](#-quick-start)
+**[Download](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Project page](https://eduardonunes.dev/pbi-org-tree/) · [Quick start](#quick-start)
 
-## 🧭 What is an org chart?
+## What is an org chart?
 
 <p align="center">
   <img src="docs/images/what-is-an-org-chart.en.svg" alt="A table of employees and their managers becomes an org chart: each card is a person and each line means 'reports to'" width="100%">
@@ -30,7 +30,7 @@ No license fees, no per-user pricing, no data leaving your report.
 
 An **org chart** (organizational chart) is a diagram that shows **who reports to whom** in a company: the top person, their direct reports, the reports of those, and so on. All you need to draw one is a table with **one row per person** and the **ID of their manager**.
 
-## 📸 See it in action
+## See it in action
 
 Every picture below was rendered by the real visual from [`sample/sample-data.csv`](sample/sample-data.csv) — fictional people only.
 
@@ -50,7 +50,7 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 
 <p align="center"><img src="docs/images/customized.svg" alt="Org Tree customized with avatars on top and curved connectors" width="100%"></p>
 
-## ✨ Features
+## Features
 
 | | |
 |---|---|
@@ -66,7 +66,7 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 | 🛠️ **Format pane** | Layout, cards, avatar, text, colors and connectors — all in *Format visual* |
 | 🧹 **Forgiving data** | Managers without their own row, several top-level people, duplicated IDs and loops are handled |
 
-## 🚀 Quick start
+## Quick start
 
 1. **Download** the latest `OrganogramaByDevEduNunes.pbiviz` from the [Releases](https://github.com/DevEduNunes/pbi-org-tree/releases) page.
 2. In **Power BI Desktop**: *Visualizations* pane → **⋯** → **Import a visual from a file** → choose the file.
@@ -82,7 +82,7 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 | **Employee name** | | Name shown on the card (falls back to the ID) |
 | **Manager name** | | Names managers that have no row of their own |
 | **Card details** | | One or more columns; each is one extra line on the card and in the hover tooltip |
-| **Image URL** | | `https://` link, or the image as base64 (see [limits](#-good-to-know)). Empty = initials |
+| **Image URL** | | `https://` link, or the image as base64 (see [limits](#good-to-know)). Empty = initials |
 | **Card color** | | A CSS color such as `#64C8C8`. Empty = default card color |
 
 > **Tip — highlighting a rule.** Build the color in your model, e.g. in Power Query:
@@ -101,7 +101,7 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 | **Toolbar** | Scale with the visual's size (on by default) and a manual size in % |
 | **Export** | CSV separator: semicolon, comma or tab |
 
-## 🔎 How search works
+## How search works
 
 - An **exact ID** match wins: `7957` finds only employee `7957`, not `17957`.
 - Otherwise, names and IDs *containing* your text match (up to 100 people).
@@ -112,18 +112,18 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 - **Copy team** puts the same list on the clipboard (tab-separated), so you can paste it straight into Excel. Use it when **downloads are blocked**: many organizations disable *"Allow downloads from custom visuals"* in the Power BI/Fabric admin portal, and then **Export team** shows a Power BI message saying the admin restricted downloads. If the clipboard is blocked too, a panel opens with the text so you can copy it by hand.
 - Clear the search box to go back to the full tree.
 
-## 📦 Sample data
+## Sample data
 
 [`sample/sample-data.csv`](sample/sample-data.csv) is a small, fictional company you can load into Power BI to try every field. To prepare your own table (types, deduplication, top of the tree, Power Query and Spark SQL snippets) read [`docs/data-preparation.md`](docs/data-preparation.md).
 
-## 💡 Good to know
+## Good to know
 
 - The visual loads up to **30,000 rows**.
 - Power BI **truncates text longer than 32,766 characters**, and a cut image will not open. Keep base64 thumbnails small (about 80×80 px, under ~20 KB).
 - Images from `https://` links only load if the link opens **without signing in**. Photos stored behind a login (for example in SharePoint) won't show — use base64 instead.
 - Loops (A reports to B, B reports to A) are broken automatically, but fix them at the source.
 
-## 🔒 Security & privacy
+## Security & privacy
 
 - The visual runs entirely inside the Power BI sandbox. It **does not send your data anywhere**, has **no telemetry**, and makes **no network calls of its own**.
 - The only file it can create is the CSV you request with **Export team**, saved through Power BI's own download service: Power BI asks you where to save it, and an admin can disable downloads from custom visuals. Text that would be read as a formula by a spreadsheet (starting with `=`, `+`, `-` or `@`) is exported with a leading quote.
@@ -131,7 +131,7 @@ Every picture below was rendered by the real visual from [`sample/sample-data.cs
 - Text from your data is always rendered as plain text (never as HTML), and only `https://` links and PNG/JPEG/GIF/WebP data are accepted as images.
 - Found a vulnerability? Please report it privately — see [SECURITY.md](SECURITY.md).
 
-## 🧑‍💻 Development
+## Development
 
 Requires **Node.js 20.19+**.
 
@@ -154,7 +154,7 @@ capabilities.json  fields and format-pane objects
 
 The project page at https://eduardonunes.dev/pbi-org-tree/ is the `docs/` folder served by an nginx container (`Dockerfile` + `nginx.conf`) on the author's VPS through Dokploy. After changing `docs/`, deploy manually: Dokploy → `pbi-org-tree` app → *General* → **Deploy**.
 
-## 🗺️ Roadmap
+## Roadmap
 
 Ideas that would be welcome — open an issue or a pull request:
 
@@ -164,11 +164,11 @@ Ideas that would be welcome — open an issue or a pull request:
 - Export to image
 - More languages
 
-## 🤝 Contributing
+## Contributing
 
 Contributions of all sizes are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). **Never commit real employee data or screenshots of real reports.**
 
-## 📄 License
+## License
 
 [MIT](LICENSE) © DevEduNunes and contributors.
 

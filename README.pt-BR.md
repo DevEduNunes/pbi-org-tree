@@ -20,9 +20,9 @@ Um **organograma vertical gratuito e open source** para Power BI. Entregue uma t
 
 Sem licença paga, sem cobrança por usuário e sem os dados saírem do seu relatório.
 
-**[Baixar](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Página do projeto](https://eduardonunes.dev/pbi-org-tree/) · [Início rápido](#-início-rápido)
+**[Baixar](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Página do projeto](https://eduardonunes.dev/pbi-org-tree/) · [Início rápido](#início-rápido)
 
-## 🧭 O que é um organograma?
+## O que é um organograma?
 
 <p align="center">
   <img src="docs/images/what-is-an-org-chart.pt-BR.svg" alt="Uma tabela de colaboradores e seus gestores vira um organograma: cada card é uma pessoa e cada linha significa 'responde para'" width="100%">
@@ -30,7 +30,7 @@ Sem licença paga, sem cobrança por usuário e sem os dados saírem do seu rela
 
 Um **organograma** é um diagrama que mostra **quem responde para quem** em uma empresa: a pessoa do topo, seus subordinados diretos, os subordinados desses, e assim por diante. Para desenhar um, basta uma tabela com **uma linha por pessoa** e o **ID do gestor dela**.
 
-## 📸 Veja funcionando
+## Veja funcionando
 
 Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sample/sample-data.csv`](sample/sample-data.csv) — só pessoas fictícias.
 
@@ -50,7 +50,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 
 <p align="center"><img src="docs/images/customized.svg" alt="Org Tree personalizado com avatares no topo e conectores curvos" width="100%"></p>
 
-## ✨ Recursos
+## Recursos
 
 | | |
 |---|---|
@@ -66,7 +66,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 | 🛠️ **Painel de formato** | Layout, cards, avatar, texto, cores e conectores — tudo em *Formatar visual* |
 | 🧹 **Tolerante com dados sujos** | Gestores sem linha própria, várias pessoas no topo, IDs duplicados e ciclos são tratados |
 
-## 🚀 Início rápido
+## Início rápido
 
 1. **Baixe** o `OrganogramaByDevEduNunes.pbiviz` mais recente na página de [Releases](https://github.com/DevEduNunes/pbi-org-tree/releases).
 2. No **Power BI Desktop**: painel *Visualizações* → **⋯** → **Importar um visual de um arquivo** → escolha o arquivo.
@@ -82,7 +82,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 | **Employee name** | | Nome mostrado no card (se vazio, usa o ID) |
 | **Manager name** | | Dá nome a gestores que não têm linha própria |
 | **Card details** | | Uma ou mais colunas; cada uma vira uma linha extra no card e no tooltip |
-| **Image URL** | | Link `https://` ou a imagem em base64 (veja os [limites](#-bom-saber)). Vazio = iniciais |
+| **Image URL** | | Link `https://` ou a imagem em base64 (veja os [limites](#bom-saber)). Vazio = iniciais |
 | **Card color** | | Uma cor CSS como `#64C8C8`. Vazio = cor padrão do card |
 
 > **Dica — destacar uma regra.** Monte a cor no seu modelo, por exemplo no Power Query:
@@ -101,7 +101,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 | **Toolbar** | Escalar com o tamanho do visual (ligado por padrão) e um tamanho manual em % |
 | **Export** | Separador do CSV: ponto e vírgula, vírgula ou tab |
 
-## 🔎 Como a busca funciona
+## Como a busca funciona
 
 - Um **ID exato** tem prioridade: `7957` encontra só o colaborador `7957`, e não `17957`.
 - Caso contrário, nomes e IDs que *contêm* o texto são encontrados (até 100 pessoas).
@@ -112,18 +112,18 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 - **Copy team** coloca a mesma lista na área de transferência (separada por tab), para colar direto no Excel. Use quando os **downloads estiverem bloqueados**: muitas organizações desativam *"Permitir downloads de visuais personalizados"* no portal de administração do Power BI/Fabric, e aí o **Export team** mostra uma mensagem do Power BI dizendo que o administrador restringiu os downloads. Se a área de transferência também estiver bloqueada, abre um painel com o texto para você copiar manualmente.
 - Limpe a caixa de busca para voltar à árvore completa.
 
-## 📦 Dados de exemplo
+## Dados de exemplo
 
 [`sample/sample-data.csv`](sample/sample-data.csv) é uma pequena empresa fictícia que você pode carregar no Power BI para testar todos os campos. Para preparar a sua tabela (tipos, remoção de duplicidades, topo da árvore, trechos de Power Query e Spark SQL) leia [`docs/data-preparation.pt-BR.md`](docs/data-preparation.pt-BR.md).
 
-## 💡 Bom saber
+## Bom saber
 
 - O visual carrega até **30.000 linhas**.
 - O Power BI **trunca textos com mais de 32.766 caracteres**, e uma imagem cortada não abre. Mantenha as miniaturas em base64 pequenas (cerca de 80×80 px, abaixo de ~20 KB).
 - Imagens por link `https://` só carregam se o link abrir **sem pedir login**. Fotos atrás de login (por exemplo no SharePoint) não aparecem — use base64.
 - Ciclos (A reporta a B e B reporta a A) são cortados automaticamente, mas corrija na origem.
 
-## 🔒 Segurança e privacidade
+## Segurança e privacidade
 
 - O visual roda inteiramente dentro do sandbox do Power BI. Ele **não envia seus dados a lugar nenhum**, **não tem telemetria** e **não faz chamadas de rede próprias**.
 - O único arquivo que ele pode criar é o CSV que você pede com **Export team**, salvo pelo serviço de download do próprio Power BI: o Power BI pergunta onde salvar, e um administrador pode desativar downloads de visuais personalizados. Texto que uma planilha leria como fórmula (começando com `=`, `+`, `-` ou `@`) é exportado com uma aspa no início.
@@ -131,7 +131,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 - Textos vindos dos dados são sempre exibidos como texto puro (nunca como HTML), e só links `https://` e dados PNG/JPEG/GIF/WebP são aceitos como imagem.
 - Encontrou uma vulnerabilidade? Avise em particular — veja o [SECURITY.md](SECURITY.md).
 
-## 🧑‍💻 Desenvolvimento
+## Desenvolvimento
 
 Requer **Node.js 20.19+**.
 
@@ -154,7 +154,7 @@ capabilities.json  campos e objetos do painel de formato
 
 A página do projeto em https://eduardonunes.dev/pbi-org-tree/ é a pasta `docs/` servida por um contêiner nginx (`Dockerfile` + `nginx.conf`) na VPS do autor, via Dokploy. Depois de alterar `docs/`, o deploy é manual: Dokploy → app `pbi-org-tree` → *General* → **Deploy**.
 
-## 🗺️ Roadmap
+## Roadmap
 
 Ideias bem-vindas — abra uma issue ou um pull request:
 
@@ -164,11 +164,11 @@ Ideias bem-vindas — abra uma issue ou um pull request:
 - Exportar como imagem
 - Mais idiomas
 
-## 🤝 Contribuindo
+## Contribuindo
 
 Contribuições de qualquer tamanho são bem-vindas — veja o [CONTRIBUTING.md](CONTRIBUTING.md). **Nunca envie dados reais de colaboradores nem capturas de tela de relatórios reais.**
 
-## 📄 Licença
+## Licença
 
 [MIT](LICENSE) © DevEduNunes e colaboradores.
 
