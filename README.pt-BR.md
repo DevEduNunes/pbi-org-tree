@@ -1,10 +1,10 @@
-<p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/images/banner.narrow.svg"><img src="docs/images/banner.svg" alt="Org Tree — organograma gratuito e open source para Power BI" width="100%"></picture>
+<p align="right">
+  <a href="README.pt-BR.md"><img src="docs/images/lang/pt-on.svg" alt="Português" height="24"></a>
+  <a href="README.md"><img src="docs/images/lang/en.svg" alt="English" height="24"></a>
 </p>
 
 <p align="center">
-  <a href="README.pt-BR.md"><img src="docs/images/lang/pt-on.svg" alt="Português" height="32"></a>
-  <a href="README.md"><img src="docs/images/lang/en.svg" alt="English" height="32"></a>
+  <picture><source media="(max-width: 600px)" srcset="docs/images/banner.narrow.svg"><img src="docs/images/banner.svg" alt="Org Tree — organograma gratuito e open source para Power BI" width="100%"></picture>
 </p>
 
 <p align="center">
