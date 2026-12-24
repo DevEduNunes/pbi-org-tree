@@ -39,9 +39,12 @@ a{color:inherit}
 header{display:flex;align-items:center;gap:8px;padding-block:18px;font-size:15px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;margin-right:auto;text-decoration:none;white-space:nowrap}
 .logo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-header a:not(.logo),header button{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;
+header a:not(.logo){min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;
   text-decoration:none;color:var(--ink-2);background:none;border:1px solid transparent;font:inherit;cursor:pointer}
-header a:not(.logo):hover,header button:hover{color:var(--ink);border-color:var(--line)}
+header a:not(.logo):hover{color:var(--ink);border-color:var(--line)}
+.lang-switch{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang-switch button{min-height:36px;padding:0 12px;border:0;border-radius:0;background:none;color:var(--ink-2);font:600 13px/1 inherit;font-family:inherit;letter-spacing:.06em;cursor:pointer}
+.lang-switch button[aria-pressed=true]{background:#8a5bd8;color:#fff}
 
 .hero{text-align:center;padding-top:clamp(40px,8vw,96px)}
 h1{font-weight:700;font-size:clamp(38px,6.6vw,72px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
@@ -135,7 +138,8 @@ footer a:hover{color:var(--ink)}
 
 @media(max-width:520px){
   header{font-size:14px;gap:2px}
-  header a:not(.logo),header button{padding:0 10px}
+  header a:not(.logo){padding:0 10px}
+  .lang-switch button{padding:0 9px}
   header .gh{display:none}
   .cta .btn{width:100%;justify-content:center}
 }
@@ -150,7 +154,7 @@ html:not(.js) .panel+.panel{margin-top:56px}
 <header class="wrap">
   <a class="logo" href="#top">Org Tree</a>
   <a class="gh" href="https://github.com/DevEduNunes/pbi-org-tree">GitHub</a>
-  <button id="lang" type="button" aria-label="Mudar para português">PT</button>
+  <div class="lang-switch" id="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
   <a href="https://github.com/DevEduNunes/pbi-org-tree/releases/latest/download/OrganogramaByDevEduNunes.pbiviz" data-pt="Baixar">Download</a>
 </header>
 
@@ -394,16 +398,22 @@ html:not(.js) .panel+.panel{margin-top:56px}
     alts.forEach(e => e.alt = pt ? e.dataset.ptAlt : e.dataset.enAlt);
     arias.forEach(e => e.setAttribute('aria-label', pt ? e.dataset.ptAria : e.dataset.enAria));
     document.title = pt ? 'Org Tree: organograma gratuito para Power BI' : 'Org Tree: free org chart visual for Power BI';
-    btn.textContent = pt ? 'EN' : 'PT';
-    btn.setAttribute('aria-label', pt ? 'Switch to English' : 'Mudar para português');
+    btn.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     sync();
   }
-  btn.addEventListener('click', () => {
-    setLang(lang === 'en' ? 'pt' : 'en');
+  btn.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-lang]');
+    if (!b) return;
+    setLang(b.dataset.lang);
     try { localStorage.setItem('lang', lang); } catch (_) {}
   });
-  let saved = null; try { saved = localStorage.getItem('lang'); } catch (_) {}
-  setLang(saved || (/^pt/i.test(navigator.language) ? 'pt' : 'en'));
+  let saved = null;
+  try {
+    const q = /[?&]lang=(pt|en)\b/.exec(location.search);
+    if (q) localStorage.setItem('lang', q[1]);
+    saved = q ? q[1] : localStorage.getItem('lang');
+  } catch (_) {}
+  setLang(saved === 'pt' || saved === 'en' ? saved : (/^pt/i.test(navigator.language) ? 'pt' : 'en'));
 })();
 </script>
 </body>
