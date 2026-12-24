@@ -12,7 +12,7 @@
   <a href="LICENSE"><img alt="Licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg"></a>
   <img alt="Visual personalizado do Power BI" src="https://img.shields.io/badge/Power%20BI-visual%20personalizado-F2C811?logo=powerbi&logoColor=black">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-D3-3178C6?logo=typescript&logoColor=white">
-  <a href="CONTRIBUTING.md"><img alt="PRs bem-vindos" src="https://img.shields.io/badge/PRs-bem--vindos-brightgreen.svg"></a>
+  <a href="CONTRIBUTING.pt-BR.md"><img alt="PRs bem-vindos" src="https://img.shields.io/badge/PRs-bem--vindos-brightgreen.svg"></a>
 </p>
 
 # Org Tree
@@ -21,7 +21,7 @@ Um **organograma vertical gratuito e open source** para Power BI. Entregue uma t
 
 Sem licença paga, sem cobrança por usuário e sem os dados saírem do seu relatório.
 
-**[Baixar](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Página do projeto](https://eduardonunes.dev/pbi-org-tree/) · [Início rápido](#início-rápido)
+**[Baixar](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Página do projeto](https://eduardonunes.dev/pbi-org-tree/?lang=pt) · [Início rápido](#início-rápido)
 
 ## O que é um organograma?
 
@@ -130,7 +130,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 - O único arquivo que ele pode criar é o CSV que você pede com **Export team**, salvo pelo serviço de download do próprio Power BI: o Power BI pergunta onde salvar, e um administrador pode desativar downloads de visuais personalizados. Texto que uma planilha leria como fórmula (começando com `=`, `+`, `-` ou `@`) é exportado com uma aspa no início.
 - As únicas requisições de saída são as que o navegador faz para carregar uma imagem quando seus dados trazem um link de imagem `https://`.
 - Textos vindos dos dados são sempre exibidos como texto puro (nunca como HTML), e só links `https://` e dados PNG/JPEG/GIF/WebP são aceitos como imagem.
-- Encontrou uma vulnerabilidade? Avise em particular — veja o [SECURITY.md](SECURITY.md).
+- Encontrou uma vulnerabilidade? Avise em particular — veja o [SECURITY.md](SECURITY.pt-BR.md).
 
 ## Desenvolvimento
 
@@ -153,7 +153,7 @@ src/visual.ts      desenho (d3-hierarchy + SVG), busca, interação, seleção
 capabilities.json  campos e objetos do painel de formato
 ```
 
-A página do projeto em https://eduardonunes.dev/pbi-org-tree/ é a pasta `docs/` servida por um contêiner nginx (`Dockerfile` + `nginx.conf`) na VPS do autor, via Dokploy. Depois de alterar `docs/`, o deploy é manual: Dokploy → app `pbi-org-tree` → *General* → **Deploy**.
+A página do projeto em https://eduardonunes.dev/pbi-org-tree/?lang=pt é a pasta `docs/` servida por um contêiner nginx (`Dockerfile` + `nginx.conf`) na VPS do autor, via Dokploy. Depois de alterar `docs/`, o deploy é manual: Dokploy → app `pbi-org-tree` → *General* → **Deploy**.
 
 ## Roadmap
 
@@ -167,7 +167,7 @@ Ideias bem-vindas — abra uma issue ou um pull request:
 
 ## Contribuindo
 
-Contribuições de qualquer tamanho são bem-vindas — veja o [CONTRIBUTING.md](CONTRIBUTING.md). **Nunca envie dados reais de colaboradores nem capturas de tela de relatórios reais.**
+Contribuições de qualquer tamanho são bem-vindas — veja o [CONTRIBUTING.md](CONTRIBUTING.pt-BR.md). **Nunca envie dados reais de colaboradores nem capturas de tela de relatórios reais.**
 
 ## Licença
 

@@ -21,7 +21,7 @@ A **free and open-source vertical organization chart** for Power BI. Give it a s
 
 No license fees, no per-user pricing, no data leaving your report.
 
-**[Download](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Project page](https://eduardonunes.dev/pbi-org-tree/) · [Quick start](#quick-start)
+**[Download](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Project page](https://eduardonunes.dev/pbi-org-tree/?lang=en) · [Quick start](#quick-start)
 
 ## What is an org chart?
 
@@ -153,7 +153,7 @@ src/visual.ts      rendering (d3-hierarchy + SVG), search, interaction, selectio
 capabilities.json  fields and format-pane objects
 ```
 
-The project page at https://eduardonunes.dev/pbi-org-tree/ is the `docs/` folder served by an nginx container (`Dockerfile` + `nginx.conf`) on the author's VPS through Dokploy. After changing `docs/`, deploy manually: Dokploy → `pbi-org-tree` app → *General* → **Deploy**.
+The project page at https://eduardonunes.dev/pbi-org-tree/?lang=en is the `docs/` folder served by an nginx container (`Dockerfile` + `nginx.conf`) on the author's VPS through Dokploy. After changing `docs/`, deploy manually: Dokploy → `pbi-org-tree` app → *General* → **Deploy**.
 
 ## Roadmap
 
