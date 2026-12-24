@@ -20,6 +20,8 @@ A **free and open-source vertical organization chart** for Power BI. Give it a s
 
 No license fees, no per-user pricing, no data leaving your report.
 
+**[Download](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Project page](https://eduardonunes.dev/pbi-org-tree/) · [Quick start](#-quick-start)
+
 ## 🧭 What is an org chart?
 
 <p align="center">

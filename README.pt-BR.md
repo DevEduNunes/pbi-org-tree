@@ -20,6 +20,8 @@ Um **organograma vertical gratuito e open source** para Power BI. Entregue uma t
 
 Sem licença paga, sem cobrança por usuário e sem os dados saírem do seu relatório.
 
+**[Baixar](https://github.com/DevEduNunes/pbi-org-tree/releases)** · [Página do projeto](https://eduardonunes.dev/pbi-org-tree/) · [Início rápido](#-início-rápido)
+
 ## 🧭 O que é um organograma?
 
 <p align="center">
@@ -84,7 +86,7 @@ Todas as imagens abaixo foram desenhadas pelo visual de verdade a partir de [`sa
 | **Card color** | | Uma cor CSS como `#64C8C8`. Vazio = cor padrão do card |
 
 > **Dica — destacar uma regra.** Monte a cor no seu modelo, por exemplo no Power Query:
-> `if [Status] = "Remover" then "#FDE2E2" else ""`
+> `if [Status] = "Revisar" then "#FDE2E2" else ""`
 
 ### Formatar visual
 
